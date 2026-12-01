@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One moment…</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      background: #f4f6fb; color: #202638;
+      font: 16px/1.5 system-ui, -apple-system, Segoe UI, sans-serif;
+    }
+    main {
+      width: min(92vw, 560px); padding: 34px; text-align: center;
+      background: white; border: 1px solid #e4e8f0; border-radius: 20px;
+      box-shadow: 0 16px 48px #18213a14;
+    }
+    .mark { font-size: 34px; margin-bottom: 8px; }
+    h1 { margin: 0 0 8px; font-size: 26px; }
+    p { margin: 0 0 22px; color: #667085; }
+    button {
+      border: 0; border-radius: 12px; padding: 13px 22px;
+      background: #4257d6; color: white; font: inherit; font-weight: 650;
+      cursor: pointer;
+    }
+    button:hover { background: #3145bd; }
+    #player { display: none; margin-top: 22px; }
+    .video { position: relative; width: 100%; aspect-ratio: 16 / 9; }
+    iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 12px; }
+    .small { margin-top: 14px; font-size: 12px; color: #98a2b3; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mark">📄</div>
+    <h1>Your page is ready</h1>
+    <p>Click below to open the content.</p>
+    <button id="open">Open content</button>
+    <section id="player" aria-live="polite">
+      <div class="video">
+        <iframe
+          id="video"
+          title="Surprise music video"
+          allow="autoplay; encrypted-media; picture-in-picture"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <p class="small">Surprise! 🎶</p>
+    </section>
+  </main>
+  <script>
+    const button = document.getElementById('open');
+    button.addEventListener('click', () => {
+      document.getElementById('player').style.display = 'block';
+      document.getElementById('video').src =
+        'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0';
+      button.textContent = 'Enjoy the surprise';
+      button.disabled = true;
+    });
+  </script>
+</body>
+</html>
